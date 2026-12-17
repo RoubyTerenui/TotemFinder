@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animal Totem</title>
+  <meta name="description" content="Huit questions pour découvrir ton animal totem parmi 200 créatures exotiques.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- Accueil -->
+    <section id="intro" class="screen active">
+      <div class="moon" aria-hidden="true"></div>
+      <h1>Ton Animal Totem</h1>
+      <p class="lead">Parmi deux cents créatures venues des confins du monde, une seule partage ton âme.</p>
+      <p class="hint">8 questions · moins d'une minute · un clic par réponse</p>
+      <button class="btn primary" id="start">Commencer le rituel</button>
+      <a class="btn ghost home-link" href="../index.html">← Choisir un autre rituel</a>
+    </section>
+
+    <!-- Questions -->
+    <section id="quiz" class="screen" aria-live="polite">
+      <div class="progress" id="progress" aria-hidden="true"></div>
+      <p class="step" id="step"></p>
+      <h2 id="question"></h2>
+      <div class="answers" id="answers"></div>
+      <button class="btn ghost" id="back">← Revenir</button>
+    </section>
+
+    <!-- Délibération -->
+    <section id="ritual" class="screen">
+      <div class="orb" aria-hidden="true"></div>
+      <p class="ritual-text" id="ritual-text">Les esprits délibèrent…</p>
+    </section>
+
+    <!-- Résultat -->
+    <section id="result" class="screen" aria-live="polite">
+      <article class="card" id="card">
+        <div class="sigil" id="sigil" aria-hidden="true"></div>
+        <p class="rarity" id="rarity"></p>
+        <h2 class="animal" id="animal"></h2>
+        <p class="region" id="region"></p>
+        <p class="gift" id="gift"></p>
+        <div class="paths" id="paths"></div>
+        <p class="odds" id="odds"></p>
+      </article>
+      <div class="actions">
+        <button class="btn primary" id="share">Copier mon totem</button>
+        <button class="btn ghost" id="restart">Refaire le rituel</button>
+        <a class="btn ghost home-link" href="../index.html">← Autre rituel</a>
+      </div>
+      <p class="toast" id="toast" role="status"></p>
+    </section>
+  </main>
+
+  <script src="js/animals.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

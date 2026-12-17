@@ -3,63 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Animal Totem</title>
-  <meta name="description" content="Huit questions pour découvrir ton animal totem parmi 200 créatures exotiques.">
+  <title>Totems — Choisis ton rituel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem;
+      font-family: "Cormorant Garamond", serif; color: #efe6d2;
+      background: radial-gradient(ellipse at top, #2a1f4a, #0c0a18 70%);
+    }
+    h1 { font-family: Cinzel, serif; text-align: center; font-size: clamp(2rem, 6vw, 3.2rem); margin: 0 0 .5rem; }
+    .lead { text-align: center; font-size: 1.3rem; font-style: italic; opacity: .8; margin: 0 0 2.5rem; }
+    .choices { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: 720px; margin: 0 auto; }
+    a.choice {
+      display: block; padding: 2rem 1.5rem; text-align: center; text-decoration: none; color: inherit;
+      border: 1px solid rgba(239, 230, 210, .25); border-radius: 18px; background: rgba(255, 255, 255, .04);
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+    a.choice:hover, a.choice:focus-visible { transform: translateY(-4px); border-color: #e8c47a; background: rgba(232, 196, 122, .08); outline: none; }
+    .emoji { font-size: 3.5rem; line-height: 1; }
+    h2 { font-family: Cinzel, serif; margin: 1rem 0 .5rem; }
+    a.choice p { margin: 0; font-size: 1.15rem; opacity: .85; }
+  </style>
 </head>
 <body>
-  <div class="sky" aria-hidden="true"></div>
-
-  <main class="stage">
-    <!-- Accueil -->
-    <section id="intro" class="screen active">
-      <div class="moon" aria-hidden="true"></div>
-      <h1>Ton Animal Totem</h1>
-      <p class="lead">Parmi deux cents créatures venues des confins du monde, une seule partage ton âme.</p>
-      <p class="hint">8 questions · moins d'une minute · un clic par réponse</p>
-      <button class="btn primary" id="start">Commencer le rituel</button>
-    </section>
-
-    <!-- Questions -->
-    <section id="quiz" class="screen" aria-live="polite">
-      <div class="progress" id="progress" aria-hidden="true"></div>
-      <p class="step" id="step"></p>
-      <h2 id="question"></h2>
-      <div class="answers" id="answers"></div>
-      <button class="btn ghost" id="back">← Revenir</button>
-    </section>
-
-    <!-- Délibération -->
-    <section id="ritual" class="screen">
-      <div class="orb" aria-hidden="true"></div>
-      <p class="ritual-text" id="ritual-text">Les esprits délibèrent…</p>
-    </section>
-
-    <!-- Résultat -->
-    <section id="result" class="screen" aria-live="polite">
-      <article class="card" id="card">
-        <div class="sigil" id="sigil" aria-hidden="true"></div>
-        <p class="rarity" id="rarity"></p>
-        <h2 class="animal" id="animal"></h2>
-        <p class="region" id="region"></p>
-        <p class="gift" id="gift"></p>
-        <div class="paths" id="paths"></div>
-        <p class="odds" id="odds"></p>
-      </article>
-      <div class="actions">
-        <button class="btn primary" id="share">Copier mon totem</button>
-        <button class="btn ghost" id="restart">Refaire le rituel</button>
-      </div>
-      <p class="toast" id="toast" role="status"></p>
-    </section>
+  <main>
+    <h1>Choisis ton rituel</h1>
+    <p class="lead">Quel esprit veux-tu interroger ?</p>
+    <div class="choices">
+      <a class="choice" href="totem/index.html">
+        <div class="emoji" aria-hidden="true">🐾</div>
+        <h2>Animal Totem</h2>
+        <p>8 questions · 200 créatures exotiques</p>
+      </a>
+      <a class="choice" href="champiguess/index.html">
+        <div class="emoji" aria-hidden="true">🍄</div>
+        <h2>ChampiGuesser</h2>
+        <p>10 questions · 81 champignons réels</p>
+      </a>
+    </div>
   </main>
-
-  <script src="js/animals.js"></script>
-  <script src="js/questions.js"></script>
-  <script src="js/engine.js"></script>
-  <script src="js/app.js"></script>
 </body>
 </html>

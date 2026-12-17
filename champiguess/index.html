@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChampiGuesser — Découvre ton champignon totem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍄</text></svg>">
+</head>
+<body>
+  <!-- ─── Décor de forêt ─── -->
+  <div id="forest" aria-hidden="true">
+    <div class="layer" id="mycelium" data-depth="8"></div>
+    <div id="ground-shrooms" class="layer" data-depth="20"></div>
+    <div class="mist"></div>
+  </div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <!-- Accueil -->
+    <section class="screen active" id="screen-home">
+      <h1 class="title">ChampiGuesser</h1>
+      <p class="subtitle">Dix questions sur ta façon d'être.<br>La forêt y répond par un champignon, choisi parmi 81 espèces réelles.</p>
+      <form id="name-form" class="name-form" autocomplete="off">
+        <label for="name-input" class="sr-only">Ton nom</label>
+        <input id="name-input" type="text" maxlength="24" placeholder="Murmure ton nom…" required>
+        <button type="submit" class="rune-btn">Entrer dans la forêt</button>
+      </form>
+      <a class="rune-btn ghost home-link" href="../index.html">← Choisir un autre rituel</a>
+      <p class="hint">Les raretés vont de <b class="r-commune">Commune</b> à <b class="r-legendaire">Légendaire dorée</b>.</p>
+    </section>
+
+    <!-- Quiz -->
+    <section class="screen" id="screen-quiz">
+      <div class="path" id="path" aria-hidden="true"></div>
+      <p class="q-count" id="q-count"></p>
+      <div class="q-wrap" id="q-wrap">
+        <h2 class="question" id="question"></h2>
+        <div class="answers" id="answers"></div>
+      </div>
+    </section>
+
+    <!-- Invocation & reveal -->
+    <section class="screen" id="screen-reveal">
+      <svg class="spore-print" viewBox="0 0 400 400" aria-hidden="true">
+        <g class="gills"></g>
+        <circle cx="200" cy="200" r="20" class="stipe"/>
+      </svg>
+      <p class="incantation" id="incantation"></p>
+
+      <div class="card-stage" id="card-stage">
+        <div class="aura" id="aura"></div>
+        <div class="card" id="card">
+          <div class="card-face card-back">
+            <div class="back-inner">
+              <svg viewBox="0 0 100 100" class="back-sigil"><path d="M50 12 C20 12 12 40 14 46 C30 50 70 50 86 46 C88 40 80 12 50 12 Z M42 50 L40 84 C46 88 54 88 60 84 L58 50 Z"/><circle cx="36" cy="30" r="4"/><circle cx="58" cy="24" r="5"/><circle cx="70" cy="36" r="3"/></svg>
+              <span>ChampiGuesser</span>
+            </div>
+          </div>
+          <div class="card-face card-front" id="card-front"></div>
+        </div>
+      </div>
+
+      <div class="result-title" id="result-title"></div>
+      <div class="actions" id="actions">
+        <button class="rune-btn" id="btn-reroll">✦ Rejouer l'invocation</button>
+        <button class="rune-btn ghost" id="btn-restart">Nouvelle quête</button>
+        <a class="rune-btn ghost home-link" href="../index.html">← Autre rituel</a>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <script src="js/mushrooms.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

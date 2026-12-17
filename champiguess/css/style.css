@@ -1,0 +1,233 @@
+/* ChampiGuesser — direction « sous-bois nocturne » : humus, mycélium, sporée. */
+:root {
+  --humus: #17120e;
+  --loam: #241c16;
+  --bark: #3a2e24;
+  --mycelium: #ece6d8;
+  --spore: #a8957c;
+  --moss: #7d8a4a;
+  --glow: #b5f27a;   /* bioluminescence : réservée aux raretés Épique et Légendaire */
+  --gold: #d9b45a;
+  --rc: #b8ab97;
+  --font-display: "IM Fell English", Georgia, serif;
+  --font-body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font-body);
+  color: var(--mycelium);
+  background: radial-gradient(ellipse at 50% 115%, #2e241b 0%, var(--humus) 55%, #0e0b08 100%);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+:focus-visible { outline: 2px solid var(--moss); outline-offset: 3px; }
+
+/* ─── Décor : sol forestier ─── */
+#forest { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.layer { position: absolute; inset: -40px -60px 0 -60px; transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+.layer svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; }
+.mist {
+  position: absolute; left: -50%; width: 200%; height: 35%; bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(236, 230, 216, .06), transparent 60%);
+  filter: blur(24px); animation: drift 70s linear infinite alternate;
+}
+@keyframes drift { from { transform: translateX(-10%); } to { transform: translateX(10%); } }
+
+/* Silhouettes à contre-jour ; translateY enfonce le pied (le dessin laisse 9 % de vide sous le sol) */
+#ground-shrooms .gs { position: absolute; bottom: 0; transform: translateY(9%); }
+#ground-shrooms .gs.d0 { filter: brightness(.34) saturate(.45); }
+#ground-shrooms .gs.d1 { filter: brightness(.24) saturate(.35) blur(.6px); }
+#ground-shrooms .gs.d2 { filter: brightness(.17) saturate(.25) blur(1.2px); }
+/* Bande de terre devant les pieds */
+#forest::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(transparent, rgba(14, 11, 8, .92)); }
+#ground-shrooms .gs svg { width: 100%; height: auto; display: block; }
+
+#ambient, #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#ambient { z-index: 1; }
+#fx { z-index: 50; }
+
+/* ─── Écrans ─── */
+#app { position: relative; z-index: 2; height: 100%; }
+.screen {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; text-align: center; opacity: 0; visibility: hidden; transform: scale(.98); filter: blur(4px);
+  transition: opacity .8s ease, transform .8s ease, filter .8s ease, visibility 0s .8s;
+}
+.screen.active { opacity: 1; visibility: visible; transform: none; filter: none; transition: opacity .8s ease, transform .8s ease, filter .8s ease; }
+
+/* Accueil */
+.title {
+  font: 400 clamp(52px, 10vw, 112px)/.95 var(--font-display); letter-spacing: -.01em; color: var(--mycelium);
+  animation: rise 1.6s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+.subtitle { margin: 22px 0 36px; max-width: 32em; color: var(--spore); font-size: 19px; line-height: 1.55; animation: rise 1.4s .3s both; }
+.name-form { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; animation: rise 1.4s .5s both; }
+.name-form input {
+  font: 400 18px var(--font-body); color: var(--mycelium); padding: 13px 18px; width: min(320px, 80vw);
+  border-radius: 6px; border: 1px solid var(--bark); background: rgba(36, 28, 22, .85);
+  outline: none; transition: border-color .3s;
+}
+.name-form input:focus { border-color: var(--moss); }
+.name-form input::placeholder { color: #7a6a58; font-style: italic; }
+.hint { margin-top: 26px; font-size: 15px; color: #857560; animation: rise 1.4s .7s both; }
+.r-commune { color: #b8ab97; } .r-legendaire { color: #e09a3a; }
+
+/* Boutons (classe historique « rune-btn ») */
+.rune-btn {
+  font: 600 16px var(--font-body); cursor: pointer; color: var(--humus); padding: 13px 24px;
+  border: 1px solid var(--mycelium); border-radius: 6px; background: var(--mycelium);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.rune-btn:hover { background: #fffaf0; transform: translateY(-1px); }
+.rune-btn.ghost { background: transparent; color: var(--mycelium); border-color: rgba(236, 230, 216, .3); }
+.rune-btn.ghost:hover { border-color: var(--mycelium); }
+
+/* ─── Quiz ─── */
+/* Progression : un fil de mycélium, un nœud par question */
+.path { display: flex; align-items: center; margin-bottom: 28px; }
+.path .step { position: relative; width: 7px; height: 7px; margin: 0 9px; border-radius: 50%; background: var(--bark); transition: background .5s, transform .5s; }
+.path .step + .step::before { content: ""; position: absolute; right: 100%; top: 50%; width: 18px; height: 1px; background: var(--bark); transition: background .5s; }
+.path .step.done, .path .step.done::before, .path .step.current::before { background: var(--mycelium); }
+.path .step.current { background: var(--humus); box-shadow: 0 0 0 1px var(--mycelium); transform: scale(1.6); }
+.q-count { font-size: 15px; color: var(--spore); margin-bottom: 12px; }
+.q-wrap { max-width: 760px; width: 100%; transition: opacity .45s ease, transform .45s ease; }
+.q-wrap.out { opacity: 0; transform: translateY(-12px); }
+.q-wrap.in { opacity: 0; transform: translateY(12px); transition: none; }
+.question { font: 400 clamp(25px, 3.8vw, 38px)/1.25 var(--font-display); max-width: 24em; margin: 0 auto 32px; }
+.answers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 640px) { .answers { grid-template-columns: 1fr; } }
+.answer {
+  text-align: left; cursor: pointer; font: 400 17px/1.4 var(--font-body); color: var(--mycelium);
+  padding: 16px 18px; border-radius: 8px; border: 1px solid var(--bark); background: rgba(36, 28, 22, .85);
+  transition: border-color .25s, background .25s;
+  animation: rise .5s both;
+}
+.answer:hover { border-color: var(--spore); background: rgba(46, 36, 28, .95); }
+.answer.chosen { border-color: var(--moss); background: rgba(125, 138, 74, .22); }
+
+/* ─── Reveal ─── */
+#screen-reveal { overflow: hidden; }
+/* Sporée : l'empreinte des lamelles, longues et courtes (lamellules), qui se dépose */
+.spore-print {
+  position: absolute; width: min(640px, 96vw); height: min(640px, 96vw); top: 50%; left: 50%;
+  transform: translate(-50%, -50%); opacity: 0; transition: opacity 1s; pointer-events: none;
+}
+#screen-reveal.summon .spore-print { opacity: .75; }
+#screen-reveal.revealed .spore-print { opacity: .28; }
+.spore-print line { stroke: var(--rc); stroke-width: .9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.spore-print .stipe { fill: var(--humus); stroke: var(--rc); stroke-width: .8; opacity: 0; transition: opacity 1s 1.4s; }
+#screen-reveal.summon .spore-print line { animation: settle 1.6s ease-out forwards; }
+#screen-reveal.summon .spore-print .stipe { opacity: .8; }
+@keyframes settle { to { stroke-dashoffset: 0; } }
+
+.incantation {
+  position: absolute; top: 9%; left: 0; right: 0; padding: 0 20px; font: italic 400 clamp(20px, 2.8vw, 28px) var(--font-display);
+  color: var(--mycelium); opacity: 0; transition: opacity .8s; pointer-events: none;
+}
+.incantation.show { opacity: 1; }
+
+.card-stage { position: relative; perspective: 1400px; width: 300px; height: 440px; margin-top: -40px; }
+.aura {
+  position: absolute; inset: -50px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--rc) 55%, transparent) 0%, transparent 65%);
+  opacity: 0; filter: blur(30px); transition: opacity 1.5s; pointer-events: none;
+}
+.charging .aura { opacity: calc(.15 + var(--charge, 0) * .35); }
+.revealed .aura { opacity: .3; }
+.revealed.glow .aura { background: radial-gradient(circle, rgba(181, 242, 122, .45) 0%, transparent 65%); opacity: .45; animation: breathe 4s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .25; } }
+
+.card {
+  position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+  transform: translateY(-120vh) rotateX(30deg); transition: transform 1.2s cubic-bezier(.2,.9,.3,1.05);
+}
+.card.dropped { transform: none; }
+.card.trembling { animation: tremble var(--tremble-speed, .14s) linear infinite; }
+@keyframes tremble {
+  0% { transform: translate(0, 0); } 25% { transform: translate(calc(var(--amp, 1px) * -1), var(--amp, 1px)); }
+  50% { transform: translate(var(--amp, 1px), 0); } 75% { transform: translate(0, calc(var(--amp, 1px) * -1)); }
+}
+.card.flipped { transform: rotateY(180deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 1.1s cubic-bezier(.3,1.3,.4,1); }
+.card.flipped.tilting { transition: transform .12s linear; }
+
+.card-face { position: absolute; inset: 0; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.card-back {
+  background: radial-gradient(circle at 50% 40%, #2c2219, var(--humus) 75%);
+  border: 1px solid var(--bark); box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+  display: flex; align-items: center; justify-content: center;
+}
+.card-back::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(236, 230, 216, .12); border-radius: 6px; }
+.back-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.back-sigil { width: 96px; fill: var(--spore); opacity: .7; }
+.back-inner span { font: 400 22px var(--font-display); color: var(--spore); }
+
+.card-front {
+  transform: rotateY(180deg);
+  background: linear-gradient(175deg, var(--loam), #191410 85%);
+  border: 1px solid var(--rc); box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+  display: flex; flex-direction: column; text-align: left;
+}
+.card-front::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(236, 230, 216, .12), transparent 50%);
+}
+.card.tilting .card-front::after { opacity: 1; }
+.card-front.golden { border-color: var(--gold); }
+.card-front.golden::before {
+  content: ""; position: absolute; inset: -50%; pointer-events: none; z-index: 3; mix-blend-mode: soft-light;
+  background: linear-gradient(115deg, transparent 40%, rgba(217, 180, 90, .55) 50%, transparent 60%);
+  animation: shimmer 4s ease-in-out infinite;
+}
+@keyframes shimmer { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
+
+.card-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px 6px; position: relative; z-index: 2; }
+.rarity-badge { font: 600 13px var(--font-body); color: var(--rc); padding: 2px 8px; border: 1px solid var(--rc); border-radius: 4px; }
+.golden .rarity-badge { color: var(--gold); border-color: var(--gold); }
+.gems { display: flex; gap: 5px; }
+.gem { width: 6px; height: 6px; border-radius: 50%; background: var(--rc); }
+.golden .gem { background: var(--gold); }
+
+.art {
+  margin: 4px 14px 0; height: 180px; border-radius: 6px; position: relative; overflow: hidden;
+  background: radial-gradient(circle at 50% 65%, color-mix(in srgb, var(--rc) 22%, transparent), transparent 70%), linear-gradient(180deg, #2a2019, #1b1511);
+  border: 1px solid var(--bark);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.card-front.glow .art { background: radial-gradient(circle at 50% 65%, rgba(181, 242, 122, .28), transparent 65%), linear-gradient(180deg, #1c2016, #12140e); }
+.card-front.glow .mushroom-art { filter: drop-shadow(0 0 10px rgba(181, 242, 122, .45)); }
+.art .mushroom-art { width: 175px; height: 175px; }
+.art .serial { position: absolute; top: 8px; right: 10px; font-size: 12px; color: var(--spore); }
+
+.card-body { padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; position: relative; z-index: 2; }
+.card-name { font: 400 23px/1.1 var(--font-display); color: var(--mycelium); }
+.card-latin { font: italic 400 15px var(--font-display); color: var(--spore); margin-top: -2px; }
+.card-desc { font-size: 13.5px; line-height: 1.4; color: #d3cbbb; }
+.card-power { font-size: 13.5px; line-height: 1.35; padding: 6px 10px; background: rgba(236, 230, 216, .04); border-left: 2px solid var(--rc); }
+.card-power b { color: var(--rc); font-weight: 600; }
+.golden .card-power b { color: var(--gold); }
+.card-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--spore); }
+
+.result-title { margin-top: 26px; min-height: 64px; opacity: 0; transform: translateY(8px); transition: all .9s .3s; }
+.revealed .result-title { opacity: 1; transform: none; }
+.result-title .who { font-size: 16px; color: var(--spore); }
+.result-title .rarity-big { font: 400 clamp(26px, 3.6vw, 36px) var(--font-display); color: var(--rc); }
+.golden-title .rarity-big { color: var(--gold); }
+.actions { position: relative; z-index: 1; display: flex; gap: 12px; margin-top: 14px; opacity: 0; pointer-events: none; transition: opacity .8s 1.2s; flex-wrap: wrap; justify-content: center; }
+.revealed .actions { opacity: 1; pointer-events: auto; }
+
+@media (max-height: 760px) {
+  .card-stage { transform: scale(.85); margin-top: -70px; margin-bottom: -50px; }
+  .incantation { top: 4%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Lien vers le menu des rituels (../index.html) */
+.home-link { display: inline-block; text-decoration: none; margin-top: 32px; }
+.actions .home-link { margin-top: 0; }
